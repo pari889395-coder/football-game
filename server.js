@@ -9,6 +9,13 @@ const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 
 app.use('/images', express.static(path.join(__dirname, 'images')));
+app.use('/assets', express.static(path.join(__dirname, 'public', 'assets'), {
+  setHeaders: (res, filePath) => {
+    if (filePath.toLowerCase().endsWith('.jfif')) {
+      res.setHeader('Content-Type', 'image/jpeg');
+    }
+  }
+}));
 
 app.get('/cup.png', (_req, res) => {
   res.sendFile(path.join(__dirname, 'cup.png'));
